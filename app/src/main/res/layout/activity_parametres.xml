@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/noir_nox">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/gris_toolbar"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/gris_toolbar"
+            app:title="@string/parametres"
+            app:titleTextColor="@color/creme_nox"
+            app:navigationIcon="@drawable/ic_retour"
+            app:navigationIconTint="@color/creme_nox" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/rouge_sang"
+            android:alpha="0.5" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <!-- Groupe Profil -->
+            <TextView style="@style/LabelSection" android:text="// Profil" />
+
+            <androidx.cardview.widget.CardView
+                style="@style/CarteParametres">
+                <LinearLayout style="@style/ContenuCarte">
+
+                    <TextView style="@style/LabelChamp" android:text="@string/nom_utilisateur" />
+                    <EditText
+                        android:id="@+id/editNom"
+                        style="@style/ChampSaisie"
+                        android:inputType="textPersonName" />
+
+                    <View style="@style/SeparateurCarte" />
+
+                    <TextView style="@style/LabelChamp" android:text="@string/thematique" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/thematique_valeur"
+                        android:textColor="@color/brume_nox"
+                        android:textSize="13sp"
+                        android:paddingVertical="8dp" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Groupe Langue -->
+            <TextView style="@style/LabelSection" android:text="// Langue / Language"
+                android:layout_marginTop="16dp" />
+
+            <androidx.cardview.widget.CardView style="@style/CarteParametres">
+                <LinearLayout style="@style/ContenuCarte">
+
+                    <TextView style="@style/LabelChamp" android:text="@string/langue" />
+
+                    <RadioGroup
+                        android:id="@+id/radioGroupLangue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="6dp">
+
+                        <RadioButton
+                            android:id="@+id/radioFR"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Français"
+                            android:textColor="@color/creme_nox"
+                            android:buttonTint="@color/rouge_nox" />
+
+                        <RadioButton
+                            android:id="@+id/radioEN"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="English"
+                            android:textColor="@color/creme_nox"
+                            android:buttonTint="@color/rouge_nox" />
+
+                    </RadioGroup>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Groupe API TMDB -->
+            <TextView style="@style/LabelSection" android:text="// API TMDB"
+                android:layout_marginTop="16dp" />
+
+            <androidx.cardview.widget.CardView style="@style/CarteParametres">
+                <LinearLayout style="@style/ContenuCarte">
+
+                    <TextView style="@style/LabelChamp" android:text="@string/cle_api" />
+                    <EditText
+                        android:id="@+id/editCleApi"
+                        style="@style/ChampSaisie"
+                        android:hint="@string/cle_api_hint"
+                        android:inputType="textVisiblePassword" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Groupe Préférences -->
+            <TextView style="@style/LabelSection" android:text="// Préférences"
+                android:layout_marginTop="16dp" />
+
+            <androidx.cardview.widget.CardView style="@style/CarteParametres">
+                <LinearLayout style="@style/ContenuCarte">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/notifications"
+                            android:textColor="@color/creme_nox"
+                            android:textSize="14sp" />
+
+                        <Switch
+                            android:id="@+id/switchNotifs"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:thumbTint="@color/creme_nox"
+                            android:trackTint="@color/rouge_nox" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Bouton Enregistrer -->
+            <Button
+                android:id="@+id/btnEnregistrer"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="16dp"
+                android:text="@string/enregistrer"
+                android:textColor="@color/creme_nox"
+                android:backgroundTint="@color/rouge_nox" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

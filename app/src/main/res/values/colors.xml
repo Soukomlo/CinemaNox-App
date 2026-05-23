@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Palette Cinema Nox — exactement issue des maquettes -->
+    <color name="noir_nox">#060404</color>
+    <color name="gris_carte">#100707</color>
+    <color name="gris_toolbar">#0A0404</color>
+    <color name="rouge_nox">#8B1A1A</color>
+    <color name="rouge_vif">#C0281E</color>
+    <color name="rouge_sang">#6B0F0F</color>
+    <color name="ligne_nox">#1E0707</color>
+    <color name="creme_nox">#D8CEB8</color>
+    <color name="brume_nox">#7A7060</color>
+    <color name="or_tmdb">#D4A017</color>
+    <color name="blanc">#FFFFFF</color>
 </resources>

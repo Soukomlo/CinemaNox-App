@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/noir_nox">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/gris_toolbar"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/gris_toolbar"
+            app:titleTextColor="@color/creme_nox"
+            app:navigationIcon="@drawable/ic_retour"
+            app:navigationIconTint="@color/creme_nox" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/rouge_sang"
+            android:alpha="0.5" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Zone hero -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="#120404"
+                android:padding="14dp">
+
+                <ImageView
+                    android:id="@+id/imageAffiche"
+                    android:layout_width="90dp"
+                    android:layout_height="130dp"
+                    android:scaleType="centerCrop"
+                    android:background="@color/noir_nox"
+                    android:contentDescription="Affiche" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingStart="12dp">
+
+                    <TextView
+                        android:id="@+id/textTitre"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/creme_nox"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:maxLines="3"
+                        android:ellipsize="end" />
+
+                    <TextView
+                        android:id="@+id/textAnnee"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/rouge_vif"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@color/rouge_sang"
+                        android:alpha="0.4" />
+
+                    <TableLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TableRow>
+                            <TextView
+                                android:text="@string/note_tmdb"
+                                android:textColor="@color/brume_nox"
+                                android:textSize="11sp"
+                                android:paddingEnd="8dp" />
+                            <TextView
+                                android:id="@+id/textNoteTmdb"
+                                android:textColor="@color/or_tmdb"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </TableRow>
+
+                        <TableRow android:layout_marginTop="4dp">
+                            <TextView
+                                android:text="@string/genres"
+                                android:textColor="@color/brume_nox"
+                                android:textSize="11sp"
+                                android:paddingEnd="8dp" />
+                            <TextView
+                                android:id="@+id/textGenres"
+                                android:textColor="@color/creme_nox"
+                                android:textSize="11sp" />
+                        </TableRow>
+
+                    </TableLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Synopsis -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/synopsis"
+                    android:textColor="@color/rouge_nox"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:textAllCaps="true"
+                    android:letterSpacing="0.1"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:id="@+id/textSynopsis"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/brume_nox"
+                    android:textSize="13sp"
+                    android:fontFamily="serif"
+                    android:textStyle="italic"
+                    android:lineSpacingMultiplier="1.5" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/rouge_sang"
+                android:alpha="0.3"
+                android:layout_marginLeft="14dp"
+                android:layout_marginRight="14dp" />
+
+            <!-- Zone personnelle -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <!-- Statut -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/statut_a_voir"
+                    android:textColor="@color/rouge_nox"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:textAllCaps="true"
+                    android:letterSpacing="0.1"
+                    android:layout_marginBottom="6dp" />
+
+                <Spinner
+                    android:id="@+id/spinnerStatut"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_champ_recherche"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:popupBackground="@color/gris_carte" />
+
+                <!-- Note -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/note_perso"
+                    android:textColor="@color/rouge_nox"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:textAllCaps="true"
+                    android:letterSpacing="0.1"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp" />
+
+                <RatingBar
+                    android:id="@+id/ratingBar"
+                    style="?android:attr/ratingBarStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:numStars="5"
+                    android:stepSize="1"
+                    android:rating="0"
+                    android:progressTint="@color/rouge_vif" />
+
+                <!-- Avis -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mon_avis"
+                    android:textColor="@color/rouge_nox"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:textAllCaps="true"
+                    android:letterSpacing="0.1"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp" />
+
+                <EditText
+                    android:id="@+id/editAvis"
+                    android:layout_width="match_parent"
+                    android:layout_height="90dp"
+                    android:background="@drawable/bg_champ_recherche"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:hint="@string/mon_avis"
+                    android:textColor="@color/creme_nox"
+                    android:textSize="13sp"
+                    android:gravity="top"
+                    android:inputType="textMultiLine"
+                    android:minLines="3" />
+
+                <!-- Affichage de l'avis après ajout -->
+                <TextView
+                    android:id="@+id/textAvisAffiche"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@color/gris_carte"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:textColor="@color/creme_nox"
+                    android:textSize="13sp"
+                    android:fontFamily="serif"
+                    android:textStyle="italic"
+                    android:lineSpacingMultiplier="1.4"
+                    android:visibility="gone" />
+
+                <!-- Date -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/date_visionnage"
+                    android:textColor="@color/rouge_nox"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:textAllCaps="true"
+                    android:letterSpacing="0.1"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp" />
+
+                <Button
+                    android:id="@+id/btnDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:text="@string/choisir_date"
+                    android:textColor="@color/creme_nox"
+                    android:backgroundTint="@color/gris_carte"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/textDateChoisie"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/brume_nox"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/btnAjouter"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/ajouter_crypte"
+                    android:textColor="@color/creme_nox"
+                    android:textSize="13sp"
+                    android:backgroundTint="@color/rouge_nox" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

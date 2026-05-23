@@ -1,19 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+    activity_main.xml — écran "MA CRYPTE".
+    Design Cinema Nox : toolbar noire, liste de films, bouton + rouge.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="@color/noir_nox">
 
-    <TextView
+    <!-- AppBarLayout contient la Toolbar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/gris_toolbar"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/gris_toolbar"
+            app:title="@string/ma_crypte"
+            app:titleTextColor="@color/creme_nox"
+            app:titleTextAppearance="@style/TexteCinzelToolbar"
+            app:menu="@menu/menu_main" />
+
+        <!-- Ligne fine rouge sang sous la toolbar -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/rouge_sang"
+            android:alpha="0.5" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Contenu principal -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- Compteur de films -->
+        <TextView
+            android:id="@+id/textCompteur"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="4dp"
+            android:textColor="@color/rouge_nox"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:text="// 0 films dans ta crypte" />
+
+        <!-- Liste des films -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerFilms"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="80dp" />
+
+        <!-- Message quand la crypte est vide -->
+        <TextView
+            android:id="@+id/textCrypteVide"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/crypte_vide"
+            android:textColor="@color/brume_nox"
+            android:textSize="15sp"
+            android:fontFamily="serif"
+            android:textStyle="italic"
+            android:lineSpacingMultiplier="1.5"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- Bouton + flottant rouge — ouvre la recherche -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabRechercher"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:contentDescription="Rechercher"
+        android:src="@android:drawable/ic_input_add"
+        app:backgroundTint="@color/rouge_nox"
+        app:tint="@color/creme_nox"
+        app:elevation="8dp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

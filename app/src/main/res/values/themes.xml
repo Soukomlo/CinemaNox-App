@@ -1,9 +1,80 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.CinemaNox" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.CinemaNox" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/rouge_nox</item>
+        <item name="colorPrimaryVariant">@color/rouge_sang</item>
+        <item name="colorOnPrimary">@color/creme_nox</item>
+        <item name="colorSecondary">@color/rouge_vif</item>
+        <item name="colorSurface">@color/gris_carte</item>
+        <item name="android:colorBackground">@color/noir_nox</item>
+        <item name="android:windowBackground">@color/noir_nox</item>
+        <item name="android:textColorPrimary">@color/creme_nox</item>
+        <item name="android:textColorSecondary">@color/brume_nox</item>
     </style>
 
-    <style name="Theme.CinemaNox" parent="Base.Theme.CinemaNox" />
+    <!-- Thème Splash — plein écran, sans barre de statut -->
+    <style name="Theme.CinemaNox.Splash" parent="Theme.CinemaNox">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <!-- Apparence du titre dans la Toolbar -->
+    <style name="TexteCinzelToolbar" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
+        <item name="android:textColor">@color/creme_nox</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0.15</item>
+    </style>
+
+    <!-- Styles réutilisables pour ParametresActivity -->
+    <style name="LabelSection">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/rouge_nox</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+
+    <style name="CarteParametres" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/gris_carte</item>
+        <item name="cardCornerRadius">6dp</item>
+        <item name="cardElevation">3dp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="ContenuCarte">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">12dp</item>
+    </style>
+
+    <style name="LabelChamp">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/brume_nox</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+    </style>
+
+    <style name="ChampSaisie">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">@drawable/bg_champ_recherche</item>
+        <item name="android:paddingLeft">10dp</item>
+        <item name="android:paddingRight">10dp</item>
+        <item name="android:textColor">@color/creme_nox</item>
+        <item name="android:textColorHint">@color/brume_nox</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="SeparateurCarte">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/ligne_nox</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
 </resources>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/noir_nox">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/gris_toolbar"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/gris_toolbar"
+            app:title="@string/rechercher"
+            app:titleTextColor="@color/creme_nox"
+            app:navigationIcon="@drawable/ic_retour"
+            app:navigationIconTint="@color/creme_nox" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/rouge_sang"
+            android:alpha="0.5" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- Barre de recherche -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@color/gris_toolbar"
+            android:padding="10dp">
+
+            <EditText
+                android:id="@+id/editRecherche"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_champ_recherche"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:hint="@string/recherche_hint"
+                android:textColorHint="@color/brume_nox"
+                android:textColor="@color/creme_nox"
+                android:textSize="14sp"
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:singleLine="true" />
+
+            <Button
+                android:id="@+id/btnRechercher"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/rechercher"
+                android:textColor="@color/creme_nox"
+                android:textSize="12sp"
+                android:backgroundTint="@color/rouge_nox"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp" />
+
+        </LinearLayout>
+
+        <!-- Label résultats -->
+        <TextView
+            android:id="@+id/textResultats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="4dp"
+            android:textColor="@color/rouge_nox"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:visibility="gone" />
+
+        <!-- ProgressBar pendant le chargement -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="40dp"
+            android:indeterminateTint="@color/rouge_nox"
+            android:visibility="gone" />
+
+        <!-- Message si aucun résultat -->
+        <TextView
+            android:id="@+id/textAucunResultat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="60dp"
+            android:text="@string/aucun_resultat"
+            android:textColor="@color/brume_nox"
+            android:textSize="15sp"
+            android:fontFamily="serif"
+            android:textStyle="italic"
+            android:visibility="gone" />
+
+        <!-- Liste des résultats -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerResultats"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="16dp" />
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
